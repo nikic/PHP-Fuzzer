@@ -255,6 +255,7 @@ final class Fuzzer {
             $entry = $this->runInput($input);
             $entry->path = $path;
             if ($entry->crashInfo) {
+                $this->crashes++;
                 $this->printCrash("CORPUS CRASH", $entry);
                 return false;
             }
@@ -432,7 +433,8 @@ final class Fuzzer {
             echo $e->getMessage() . PHP_EOL;
             return 1;
         }
-        return 0;
+        // Minimizing a crash is expected to crash, so it does not count its crashes.
+        return $this->crashes > 0 ? 1 : 0;
     }
 
     private function createTemporaryCorpusDirectory(): string {
@@ -465,6 +467,7 @@ final class Fuzzer {
         $entry = $this->runInput($input);
         $entry->path = $inputPath;
         if ($entry->crashInfo) {
+            $this->crashes++;
             $this->printCrash('CRASH', $entry);
         }
     }
