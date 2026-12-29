@@ -82,6 +82,8 @@ the target are hit when executing inputs from a given corpus:
 php-fuzzer report-coverage target.php corpus/ coverage_dir/
 ```
 
+The `fuzz`, `run-single` and `report-coverage` commands exit with status 1 if an input crashed.
+
 Additionally configuration options can be shown with `php-fuzzer --help`.
 
 While the fuzzer is running, it reports its status continuously using a single line of output.
